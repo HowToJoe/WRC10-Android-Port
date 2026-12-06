@@ -5,7 +5,9 @@ A port of **WRC 10** (Nintendo Switch, title `01003E3014AFE000`) to Android, bui
 the complete record: what was broken, how each bug was found, what was fixed, what was
 measured, what remains, and how the release is assembled.
 
-Tested on a **POCO F6 Pro (Adreno 740)** with the bundled **Turnip** Vulkan driver.
+**Tested device:** a POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM, Adreno 740) with the
+bundled **Turnip** Vulkan driver. Other Adreno phones on Android 10+ may work but are
+untested; a non-Adreno GPU is not supported by the bundled driver.
 
 ---
 
@@ -24,6 +26,11 @@ Tested on a **POCO F6 Pro (Adreno 740)** with the bundled **Turnip** Vulkan driv
 
 Requirements: a Windows PC with ~45 GB free, an **Adreno** phone on **Android 10+** with
 ~15 GB free, your own WRC 10 dump and `prod.keys`.
+
+Download: the `WRC10_Release.zip` asset of
+https://github.com/HowToJoe/WRC10-Android-Port/releases/tag/v1.0.0. Checksums: the APK is
+`a1679e66e4a879c2b16caa9ddb5834100aa20a127c57b3248e69aaf3ce4a0df1`; the archive's SHA-256 is
+printed on the release page, and every file inside is in `checksums.sha256`.
 
 ---
 
@@ -148,11 +155,16 @@ code matched **nothing**. So the bundle can only come from:
 
 ## Performance on the test device
 
-**60 FPS stable** on a **POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM)**, **Handheld mode**,
-with the **Turnip 27** driver. The technical basis is the engine's fast-tier frame target
-(15 ms) and resolution floor (0.66) served by the host instead of the Switch tier's
-32 ms / 0.9 - measured at 33.2 ms -> 20.7 ms per frame in the Monte Carlo scene before the
-final tuning.
+**60 FPS stable** on the tested **POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM)**,
+**Handheld mode**, with the **Turnip 27** driver. Other Adreno phones are untested.
+
+The technical basis is the engine's fast-tier frame target (15 ms) and resolution floor
+(0.66) served by the host instead of the Switch tier's 32 ms / 0.9 - measured at
+33.2 ms -> 20.7 ms per frame in the Monte Carlo scene before the final tuning.
+
+The 15 ms figure is the **engine's target, not a guarantee of 60 FPS**: the phone decides
+what it can sustain. The Frame rate row's 120 and Unlock options only raise the cap; they
+do not make the hardware reach those rates.
 
 ## Known issues
 
@@ -187,7 +199,11 @@ final tuning.
 ## Credits and legal
 
 The port stands on [nx2android], Mesa's **Turnip** driver, Ryujinx's shader translator,
-LibHac (for the dump reader) and the .NET and Python ecosystems.
+LibHac (for the dump reader) and the .NET and Python ecosystems. The licenses of every
+included component (nx2android MIT, Turnip MIT, Ryujinx MIT, LibHac MIT, libadrenotools
+BSD-2, flip BSD-3, Vulkan-Headers, libvpx, stb_vorbis, bcdec, zstd, the Android NDK, the
+.NET SDK, Python and its packages) are listed with their full-text locations in
+`THIRD_PARTY_NOTICES.md` in the release kit.
 
 WRC 10 and all game assets are copyrighted by their rights holders. This project
 contains **no game data, keys or shaders**, grants no right to the game, and is for use

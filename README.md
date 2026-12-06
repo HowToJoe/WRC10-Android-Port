@@ -5,11 +5,25 @@ folder. **No copyrighted game data is included**: there is no XCI/NSP, no RomFS,
 `prod.keys`/`title.keys` and no `shaders.dmsv` here. You supply your own dump and keys; the
 tools in this folder do the rest.
 
+## Download
+
+The kit is the `WRC10_Release.zip` asset of the v1.0.0 release:
+https://github.com/HowToJoe/WRC10-Android-Port/releases/tag/v1.0.0
+
+- APK `Wrc10_release_v2.apk` SHA-256:
+  `a1679e66e4a879c2b16caa9ddb5834100aa20a127c57b3248e69aaf3ce4a0df1`
+- The archive's SHA-256 is printed on the release page; every file inside it is listed in
+  `checksums.sha256`.
+
 ## What you need
 
-- A Windows PC with about 30 GB free (the extracted dump, the data pack and the build).
-- A POCO F6 Pro, or another **Adreno** GPU phone on **Android 10 or later** with about 15 GB
-  free. The APK ships the Turnip Vulkan driver, which is built for Adreno.
+- A Windows PC with about **45 GB** free: the dump (14 GB), the porter's extraction
+  (14 GB), the data pack (14 GB) and the build files.
+- **Tested device:** a POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM, Adreno 740) on Android,
+  Handheld mode, with the bundled Turnip 27 driver. **Other Adreno phones on Android 10 or
+  later** may work (the APK's Turnip driver is built for Adreno), but they are untested.
+  Phones with a non-Adreno GPU are not supported by the bundled driver.
+- About 15 GB free on the phone for the data pack.
 - Your own copy of WRC 10 (XCI or NSP) and your console's `prod.keys`.
 
 ## Before you start (phone setup)
@@ -110,12 +124,15 @@ beside the shipped one instead of replacing it.
 
 Open the ☰ menu, **Game** tab:
 
-- **Frame rate** - 30 (the game's own), 60, 120, Unlock (the next start takes it).
+- **Frame rate** - 30 (the game's own), 60, 120, Unlock (the next start takes it). 120 and
+  Unlock only raise the cap: the phone decides what it can actually sustain, so they do
+  not guarantee 120 FPS (or any rate above what the hardware holds).
 - **Shadows** - on (the game's own config) or off (all shadows off). The PS4 shadow tier
   is not used: it crashes the Monte Carlo loading screen on this build.
 
-The host serves the engine's fast-tier 15 ms frame target and 0.66 resolution floor, and
-keeps the game's own FXAA.
+The host serves the engine's fast-tier **15 ms frame target** and 0.66 resolution floor,
+and keeps the game's own FXAA. The 15 ms figure is the engine's target, not a guarantee:
+the measured result on the tested phone is 60 FPS stable.
 
 ## Known state
 
@@ -123,13 +140,17 @@ keeps the game's own FXAA.
 - Ambient: fixed (the probe capture and the engine's noise volumes are written properly).
 - Paint speckle: much reduced, not eliminated; the leading hypothesis is the IBL probe
   array's missing mip chain (measured, not proven).
-- Performance: 60 FPS stable on a POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM), Handheld
-  mode, Turnip 27 driver.
+- Performance: 60 FPS stable on the tested POCO F6 Pro (Snapdragon 8 Gen 2, 12 GB RAM),
+  Handheld mode, Turnip 27 driver. Other Adreno phones are untested.
 - Texture swizzling artefacts in some maps (Monte Carlo among them).
 - A small shadow pop-in at the rear of the car on most maps (cosmetic, not game-breaking).
 - The project's full record is in `GITHUB_PAGE.md`.
 
-## Legal
+## Legal and notices
 
 WRC 10 is copyrighted by its rights holders. This kit contains no game assets, keys or ROMs
 and grants no right to the game. Use it only with a dump you lawfully own.
+
+The kit includes open-source components (nx2android, Mesa Turnip, Ryujinx's translator,
+LibHac, the Android NDK, the .NET SDK, Python and its packages); their licenses and the
+full-text locations are in `THIRD_PARTY_NOTICES.md`.
